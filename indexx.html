@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DELTA NEXUS PANELS</title>
+    <style>
+        :root {
+            --bg: #04060f;
+            --bgCard: #080c1a;
+            --bgInput: #0c1224;
+            --accent: #00d2ff;
+            --accentDim: #0066aa;
+            --glow: #00ffff;
+            --text: #e0f0ff;
+            --sub: #4a7aaa;
+            --success: #00e682;
+            --danger: #ff3c5a;
+            --warning: #ffb400;
+            --border: #0a1830;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            font-family: 'Courier New', monospace;
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(180deg, #060a16 0%, var(--bg) 100%);
+            border-bottom: 1px solid rgba(0, 102, 170, 0.2);
+            padding: 18px 20px 14px;
+            position: sticky;
+            top: 0; z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        .logo { font-size: 11px; letter-spacing: 4px; color: var(--sub); text-transform: uppercase; margin-bottom: 2px; }
+        .title { font-size: 20px; font-weight: bold; color: var(--accent); text-shadow: 0 0 18px rgba(0, 255, 255, 0.53); letter-spacing: 2px; }
+        .nav-tabs { display: flex; gap: 8px; margin-top: 12px; }
+        .hidden { display: none !important; }
+        .page { padding: 20px 16px; max-width: 520px; margin: 0 auto; }
+
+        .card {
+            background: var(--bgCard);
+            border: 1px solid rgba(0, 102, 170, 0.26);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 0 24px rgba(0, 210, 255, 0.06);
+        }
+
+        .label { font-size: 10px; letter-spacing: 3px; color: var(--sub); text-transform: uppercase; margin-bottom: 8px; display: block; }
+        .input {
+            width: 100%; background: var(--bgInput); border: 1px solid rgba(0, 102, 170, 0.4);
+            border-radius: 8px; color: var(--text); font-size: 13px; padding: 11px 14px;
+            outline: none; font-family: 'Courier New', monospace; margin-bottom: 14px;
+        }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            background: linear-gradient(135deg, var(--accentDim), #003366); color: var(--accent);
+            border: 1px solid rgba(0, 210, 255, 0.4); border-radius: 8px; padding: 12px 20px;
+            font-size: 12px; font-family: 'Courier New', monospace; letter-spacing: 2px;
+            text-transform: uppercase; cursor: pointer; font-weight: bold; width: 100%;
+        }
+
+        .btn-tab { background: #0a0f20; color: var(--sub); border: 1px solid var(--border); width: auto; flex: 1; padding: 10px; font-size: 10px; }
+        .btn-tab.active { background: linear-gradient(135deg, var(--accentDim), #003366); color: var(--accent); border: 1px solid rgba(0, 210, 255, 0.4); }
+        .btn-danger { background: linear-gradient(135deg, #440011, #220008); color: var(--danger); border: 1px solid rgba(255, 60, 90, 0.4); }
+        .btn-warning { background: linear-gradient(135deg, #443300, #221a00); color: var(--warning); border: 1px solid rgba(255, 180, 0, 0.4); }
+        .btn-small { padding: 6px 10px; font-size: 10px; width: auto; border-radius: 6px; }
+
+        /* NOVA ROW DE KEY PROFISSIONAL */
+        .key-box-advanced {
+            background: #050810; border: 1px solid rgba(0, 102, 170, 0.2);
+            border-radius: 8px; padding: 12px; margin-bottom: 10px;
+        }
+        .key-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .key-title-text { font-size: 14px; color: var(--accent); font-weight: bold; letter-spacing: 1px; }
+        .badge { font-size: 9px; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        .badge-active { background: rgba(0, 230, 130, 0.15); color: var(--success); border: 1px solid var(--success); }
+        .badge-blocked { background: rgba(255, 60, 90, 0.15); color: var(--danger); border: 1px solid var(--danger); }
+        .hwid-info { font-size: 11px; color: var(--sub); margin-bottom: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .key-actions { display: flex; gap: 6px; justify-content: flex-end; }
+
+        .stats-container { display: flex; gap: 12px; margin-bottom: 16px; }
+        .stat-box { text-align: center; flex: 1; }
+        .stat-num { font-size: 24px; font-weight: bold; color: var(--accent); display: block; }
+        .stat-label { font-size: 9px; color: var(--sub); text-transform: uppercase; letter-spacing: 1px; }
+        
+        .code-box { background: #02040a; border: 1px solid rgba(0, 102, 170, 0.2); border-radius: 8px; padding: 14px; font-size: 11px; color: #5a9a6a; overflow-x: auto; white-space: pre-wrap; word-break: break-all; margin-bottom: 12px; font-family: monospace; }
+        .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--bgCard); border: 1px solid rgba(0, 230, 130, 0.4); color: var(--success); padding: 10px 20px; border-radius: 8px; font-size: 12px; z-index: 999; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        .toast.show { opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">✦ NEXUS SYSTEM OPERATIONAL</div>
+        <div class="title">DELTA CENTRAL PRO</div>
+        <div id="navTabs" class="nav-tabs hidden">
+            <button class="btn btn-tab active" onclick="switchScreen('panel')" id="tab-panel">🔑 GERENCIAR KEYS</button>
+            <button class="btn btn-tab" onclick="switchScreen('script')" id="tab-script">📜 SCRIPT LUA</button>
+            <button class="btn btn-tab" style="max-width: 45px;" onclick="switchScreen('setup')">⚙️</button>
+        </div>
+    </header>
+
+    <div class="page">
+        <div id="screen-setup">
+            <div class="card">
+                <label class="label">🔑 GitHub Token</label>
+                <input type="password" id="inputToken" class="input" placeholder="ghp_...">
+                <label class="label">📁 Gist ID (keys.json)</label>
+                <input type="text" id="inputGistId" class="input" placeholder="ID do seu Gist">
+                <button class="btn" id="btnConnect" onclick="fetchKeys()">⚡ CONECTAR SISTEMA</button>
+            </div>
+        </div>
+
+        <div id="screen-panel" class="hidden">
+            <div class="stats-container">
+                <div class="card stat-box"><span class="stat-num" id="countTotal">0</span><span class="stat-label">Total Keys</span></div>
+                <div class="card stat-box"><span class="stat-num" id="countAtivas" style="color:var(--success)">0</span><span class="stat-label">Livres</span></div>
+                <div class="card stat-box"><span class="stat-num" id="countUsadas" style="color:var(--warning)">0</span><span class="stat-label">Bloqueadas</span></div>
+            </div>
+
+            <button class="btn" id="btnGenerate" onclick="handleGenerate()" style="margin-bottom: 16px;">✨ GERAR NOVA CHAVE CRIPTOGRAFADA</button>
+
+            <div class="card">
+                <label class="label">Chaves de Acesso Ativas</label>
+                <div id="keysContainer"></div>
+            </div>
+        </div>
+
+        <div id="screen-script" class="hidden">
+            <div class="card">
+                <label class="label">Código do Script (Com trava de Celular/PC)</label>
+                <div class="code-box" id="luaCodeBox"></div>
+                <button class="btn btn-small" onclick="copyLuaScript()">📋 COPIAR SCRIPT INTEGRADO</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        let token = "", gistId = "", keys = [], gistUrl = "";
+
+        window.onload = function() {
+            if(localStorage.getItem("n_token")) {
+                document.getElementById("inputToken").value = localStorage.getItem("n_token");
+                document.getElementById("inputGistId").value = localStorage.getItem("n_gist");
+            }
+        };
+
+        function showToast(msg) {
+            const t = document.getElementById("toast"); t.innerText = msg; t.classList.add("show");
+            setTimeout(() => t.classList.remove("show"), 2000);
+        }
+
+        function switchScreen(s) {
+            document.getElementById("screen-setup").classList.add("hidden");
+            document.getElementById("screen-panel").classList.add("hidden");
+            document.getElementById("screen-script").classList.add("hidden");
+            document.getElementById(`screen-${s}`).classList.remove("hidden");
+            
+            if(s !== 'setup') {
+                document.getElementById("navTabs").classList.remove("hidden");
+                document.getElementById("tab-panel").classList.remove("active");
+                document.getElementById("tab-script").classList.remove("active");
+                if(s==='panel'||s==='script') document.getElementById(`tab-${s}`).classList.add("active");
+            }
+            if(s === 'script') renderLuaCode();
+        }
+
+        async function fetchKeys() {
+            token = document.getElementById("inputToken").value.trim();
+            gistId = document.getElementById("inputGistId").value.trim();
+            if (!token || !gistId) return showToast("⚠️ Preencha os dados!");
+
+            try {
+                const res = await fetch(`https://api.github.com/gists/${gistId}`, { headers: { Authorization: `token ${token}` } });
+                if (!res.ok) throw new Error();
+                const data = await res.json();
+                const content = JSON.parse(Object.values(data.files)[0].content);
+                keys = Array.isArray(content) ? content : [];
+                gistUrl = `https://gist.githubusercontent.com/${data.owner?.login}/${gistId}/raw/keys.json`;
+                
+                localStorage.setItem("n_token", token); localStorage.setItem("n_gist", gistId);
+                updateUI(); switchScreen("panel"); showToast("✅ Conectado!");
+            } catch { showToast("❌ Erro ao conectar ao GitHub."); }
+        }
+
+        async function saveKeys(newKeys) {
+            try {
+                await fetch(`https://api.github.com/gists/${gistId}`, {
+                    method: "PATCH",
+                    headers: { Authorization: `token ${token}`, "Content-Type": "application/json" },
+                    body: JSON.stringify({ files: { "keys.json": { content: JSON.stringify(newKeys, null, 2) } } })
+                });
+                keys = newKeys; updateUI(); showToast("💾 Sincronizado com o Banco!");
+            } catch { showToast("❌ Erro ao salvar dados."); }
+        }
+
+        function handleGenerate() {
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            const r = () => Array.from({length:4}, () => chars[Math.floor(Math.random()*chars.length)]).join("");
+            const newKeyObj = { key: `DELTA-${r()}-${r()}-${r()}`, hwid: "", status: "Ativo" };
+            saveKeys([...keys, newKeyObj]);
+        }
+
+        function toggleStatus(k) {
+            const updated = keys.map(x => x.key === k ? {...x, status: x.status === "Ativo" ? "Bloqueado" : "Ativo"} : x);
+            saveKeys(updated);
+        }
+
+        function resetHWID(k) {
+            const updated = keys.map(x => x.key === k ? {...x, hwid: ""} : x);
+            saveKeys(updated);
+        }
+
+        function deleteKey(k) {
+            if(confirm("Deletar permanentemente?")) saveKeys(keys.filter(x => x.key !== k));
+        }
+
+        function updateUI() {
+            document.getElementById("countTotal").innerText = keys.length;
+            document.getElementById("countAtivas").innerText = keys.filter(x => x.hwid === "").length;
+            document.getElementById("countUsadas").innerText = keys.filter(x => x.status === "Bloqueado").length;
+
+            const container = document.getElementById("keysContainer");
+            if(keys.length === 0) { container.innerHTML = "<p style='color:var(--sub);font-size:12px;text-align:center;'>Nenhuma key gerada.</p>"; return; }
+
+            container.innerHTML = keys.map(x => `
+                <div class="key-box-advanced">
+                    <div class="key-header-row">
+                        <span class="key-title-text">${x.key}</span>
+                        <span class="badge ${x.status === 'Ativo' ? 'badge-active' : 'badge-blocked'}">${x.status.toUpperCase()}</span>
+                    </div>
+                    <div class="hwid-info">📱 HWID: ${x.hwid ? x.hwid : '✨ Disponível (Ainda não vinculada)'}</div>
+                    <div class="key-actions">
+                        <button class="btn btn-small" onclick="navigator.clipboard.writeText('${x.key}');showToast('📋 Copiada!')">📋 Copiar</button>
+                        <button class="btn btn-small btn-warning" onclick="resetHWID('${x.key}')">🔄 Reset HWID</button>
+                        <button class="btn btn-small" style="background:#1a103c" onclick="toggleStatus('${x.key}')">🚫 Ban/Unban</button>
+                        <button class="btn btn-small btn-danger" onclick="deleteKey('${x.key}')">🗑️ Deletar</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderLuaCode() {
+            document.getElementById("luaCodeBox").innerText = `-- Central Delta Pro - Sistema Antipartilha
+local KeyInserida = "COLE_SUA_KEY_AQUI"
+local GistURL = "${gistUrl}"
+
+local HttpService = game:GetService("HttpService")
+local s, res = pcall(function() return game:HttpGet(GistURL) end)
+if not s then warn("Erro de conexão!") return end
+
+local BancoDeDados = HttpService:JSONDecode(res)
+local KeyValida = false
+local MeuHWID = game:GetService("RbxAnalyticsService"):GetClientId() -- Pega o ID único do aparelho do player
+
+for _, v in pairs(BancoDeDados) do
+    if v.key == KeyInserida then
+        if v.status == "Bloqueado" then
+            warn("❌ Esta Key foi banida pelo administrador!")
+            return
+        end
+        if v.hwid == "" then
+            warn("⚠️ Chave detectada! Vincule seu HWID no painel antes de jogar.")
+            -- Dica: O dono do script pode colar o HWID do player manualmente no painel ou automatizar via API.
+            print("Seu HWID para registro: " .. MeuHWID)
+            return
+        elseif v.hwid ~= MeuHWID then
+            warn("❌ Trava Anti-Partilha! Esta key pertence a outro aparelho.")
+            return
+        else
+            KeyValida = true
+        end
+    end
+end
+
+if not KeyValida then
+    warn("❌ Chave inválida ou inexistente!")
+    return
+end
+
+print("✅ Acesso Permitido! Carregando Script...")
+-- Insira o código principal do seu jogo aqui abaixo:`;
+        }
+
+        function copyLuaScript() {
+            navigator.clipboard.writeText(document.getElementById("luaCodeBox").innerText);
+            showToast("📋 Script copiado!");
+        }
+    </script>
+</body>
+</html>
