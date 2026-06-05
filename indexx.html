@@ -3,143 +3,173 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DELTA NEXUS PANELS</title>
+    <title>DELTA NEXUS ENGINE</title>
     <style>
         :root {
-            --bg: #04060f;
-            --bgCard: #080c1a;
-            --bgInput: #0c1224;
+            --bg: #03050a;
+            --bgCard: #060913;
+            --bgInput: #0a0e1a;
             --accent: #00d2ff;
-            --accentDim: #0066aa;
-            --glow: #00ffff;
-            --text: #e0f0ff;
-            --sub: #4a7aaa;
-            --success: #00e682;
-            --danger: #ff3c5a;
-            --warning: #ffb400;
-            --border: #0a1830;
+            --accentDim: #005588;
+            --glow: rgba(0, 210, 255, 0.4);
+            --text: #e2ebf5;
+            --sub: #566f99;
+            --success: #00ef8a;
+            --danger: #ff3355;
+            --warning: #ffaa00;
+            --border: #0b1528;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', monospace; }
+        
         body {
             background: var(--bg);
-            font-family: 'Courier New', monospace;
             color: var(--text);
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
             overflow-x: hidden;
         }
 
         header {
-            background: linear-gradient(180deg, #060a16 0%, var(--bg) 100%);
-            border-bottom: 1px solid rgba(0, 102, 170, 0.2);
-            padding: 18px 20px 14px;
+            background: rgba(4, 6, 14, 0.8);
+            border-bottom: 1px solid var(--border);
+            padding: 20px;
             position: sticky;
             top: 0; z-index: 100;
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
         }
 
-        .logo { font-size: 11px; letter-spacing: 4px; color: var(--sub); text-transform: uppercase; margin-bottom: 2px; }
-        .title { font-size: 20px; font-weight: bold; color: var(--accent); text-shadow: 0 0 18px rgba(0, 255, 255, 0.53); letter-spacing: 2px; }
-        .nav-tabs { display: flex; gap: 8px; margin-top: 12px; }
+        .header-container { max-width: 600px; margin: 0 auto; width: 100%; }
+        .logo { font-size: 10px; letter-spacing: 5px; color: var(--sub); text-transform: uppercase; margin-bottom: 4px; }
+        .title { font-size: 22px; font-weight: 900; color: var(--accent); text-shadow: 0 0 15px var(--glow); letter-spacing: 1px; }
+        
+        .nav-tabs { display: flex; gap: 8px; margin-top: 16px; }
+        .btn-tab { 
+            background: #060914; color: var(--sub); border: 1px solid var(--border); 
+            padding: 10px 16px; font-size: 11px; font-weight: bold; cursor: pointer;
+            border-radius: 6px; flex: 1; transition: all 0.2s ease;
+        }
+        .btn-tab.active { 
+            background: linear-gradient(135deg, var(--accentDim), #002244); 
+            color: var(--accent); border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(0,210,255,0.2);
+        }
+
+        .page { padding: 24px 16px; max-width: 600px; margin: 0 auto; width: 100%; flex: 1; }
         .hidden { display: none !important; }
-        .page { padding: 20px 16px; max-width: 520px; margin: 0 auto; }
 
         .card {
             background: var(--bgCard);
-            border: 1px solid rgba(0, 102, 170, 0.26);
+            border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 18px;
-            margin-bottom: 16px;
-            box-shadow: 0 0 24px rgba(0, 210, 255, 0.06);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
         }
 
-        .label { font-size: 10px; letter-spacing: 3px; color: var(--sub); text-transform: uppercase; margin-bottom: 8px; display: block; }
+        .section-title { font-size: 11px; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; font-weight: bold; }
+        .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+        .label { font-size: 10px; letter-spacing: 2px; color: var(--sub); text-transform: uppercase; margin-bottom: 8px; display: block; }
         .input {
-            width: 100%; background: var(--bgInput); border: 1px solid rgba(0, 102, 170, 0.4);
-            border-radius: 8px; color: var(--text); font-size: 13px; padding: 11px 14px;
-            outline: none; font-family: 'Courier New', monospace; margin-bottom: 14px;
+            width: 100%; background: var(--bgInput); border: 1px solid var(--border);
+            border-radius: 8px; color: var(--text); font-size: 14px; padding: 12px 16px;
+            outline: none; transition: border 0.2s; margin-bottom: 16px;
         }
+        .input:focus { border-color: var(--accentDim); }
 
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            background: linear-gradient(135deg, var(--accentDim), #003366); color: var(--accent);
-            border: 1px solid rgba(0, 210, 255, 0.4); border-radius: 8px; padding: 12px 20px;
-            font-size: 12px; font-family: 'Courier New', monospace; letter-spacing: 2px;
-            text-transform: uppercase; cursor: pointer; font-weight: bold; width: 100%;
+            background: linear-gradient(135deg, var(--accentDim), #002244); color: var(--accent);
+            border: 1px solid rgba(0, 210, 255, 0.3); border-radius: 8px; padding: 14px;
+            font-size: 12px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-weight: bold; width: 100%;
         }
+        .btn:hover { background: linear-gradient(135deg, #0066aa, #003366); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-        .btn-tab { background: #0a0f20; color: var(--sub); border: 1px solid var(--border); width: auto; flex: 1; padding: 10px; font-size: 10px; }
-        .btn-tab.active { background: linear-gradient(135deg, var(--accentDim), #003366); color: var(--accent); border: 1px solid rgba(0, 210, 255, 0.4); }
-        .btn-danger { background: linear-gradient(135deg, #440011, #220008); color: var(--danger); border: 1px solid rgba(255, 60, 90, 0.4); }
-        .btn-warning { background: linear-gradient(135deg, #443300, #221a00); color: var(--warning); border: 1px solid rgba(255, 180, 0, 0.4); }
-        .btn-small { padding: 6px 10px; font-size: 10px; width: auto; border-radius: 6px; }
+        .btn-danger { background: linear-gradient(135deg, #440011, #220005); color: var(--danger); border-color: rgba(255,50,85,0.3); }
+        .btn-warning { background: linear-gradient(135deg, #332200, #110b00); color: var(--warning); border-color: rgba(255,170,0,0.3); }
+        .btn-small { padding: 6px 12px; font-size: 10px; border-radius: 6px; width: auto; }
 
-        /* NOVA ROW DE KEY PROFISSIONAL */
-        .key-box-advanced {
-            background: #050810; border: 1px solid rgba(0, 102, 170, 0.2);
-            border-radius: 8px; padding: 12px; margin-bottom: 10px;
-        }
-        .key-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-        .key-title-text { font-size: 14px; color: var(--accent); font-weight: bold; letter-spacing: 1px; }
-        .badge { font-size: 9px; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
-        .badge-active { background: rgba(0, 230, 130, 0.15); color: var(--success); border: 1px solid var(--success); }
-        .badge-blocked { background: rgba(255, 60, 90, 0.15); color: var(--danger); border: 1px solid var(--danger); }
-        .hwid-info { font-size: 11px; color: var(--sub); margin-bottom: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .key-actions { display: flex; gap: 6px; justify-content: flex-end; }
-
-        .stats-container { display: flex; gap: 12px; margin-bottom: 16px; }
-        .stat-box { text-align: center; flex: 1; }
-        .stat-num { font-size: 24px; font-weight: bold; color: var(--accent); display: block; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+        .stat-box { text-align: center; padding: 16px 8px; }
+        .stat-num { font-size: 26px; font-weight: bold; color: var(--text); display: block; margin-bottom: 4px; }
         .stat-label { font-size: 9px; color: var(--sub); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* ADVANCED KEY CARD */
+        .key-item {
+            background: #04060d; border: 1px solid var(--border);
+            border-radius: 8px; padding: 16px; margin-bottom: 12px;
+            transition: border-color 0.2s;
+        }
+        .key-item:hover { border-color: rgba(0,210,255,0.15); }
+        .key-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .key-string { font-size: 14px; color: var(--accent); font-weight: bold; letter-spacing: 1px; }
         
-        .code-box { background: #02040a; border: 1px solid rgba(0, 102, 170, 0.2); border-radius: 8px; padding: 14px; font-size: 11px; color: #5a9a6a; overflow-x: auto; white-space: pre-wrap; word-break: break-all; margin-bottom: 12px; font-family: monospace; }
-        .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--bgCard); border: 1px solid rgba(0, 230, 130, 0.4); color: var(--success); padding: 10px 20px; border-radius: 8px; font-size: 12px; z-index: 999; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
-        .toast.show { opacity: 1; }
+        .badge { font-size: 9px; padding: 3px 8px; border-radius: 4px; font-weight: bold; text-transform: uppercase; }
+        .badge-active { background: rgba(0, 239, 138, 0.1); color: var(--success); border: 1px solid rgba(0,239,138,0.2); }
+        .badge-blocked { background: rgba(255, 51, 85, 0.1); color: var(--danger); border: 1px solid rgba(255,51,85,0.2); }
+        
+        .key-meta { font-size: 11px; color: var(--sub); margin-bottom: 12px; background: #070b16; padding: 8px; border-radius: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .key-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        .code-container { position: relative; margin-bottom: 16px; }
+        .code-box { background: #020306; border: 1px solid var(--border); border-radius: 8px; padding: 16px; font-size: 11px; color: #62b378; overflow-x: auto; white-space: pre; line-height: 1.5; font-family: monospace; }
+        
+        .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #0a0f1d; border: 1px solid var(--accent); color: var(--accent); padding: 12px 24px; border-radius: 8px; font-size: 12px; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .toast.show { opacity: 1; transform: translate(-50%, -4px); }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="logo">✦ NEXUS SYSTEM OPERATIONAL</div>
-        <div class="title">DELTA CENTRAL PRO</div>
-        <div id="navTabs" class="nav-tabs hidden">
-            <button class="btn btn-tab active" onclick="switchScreen('panel')" id="tab-panel">🔑 GERENCIAR KEYS</button>
-            <button class="btn btn-tab" onclick="switchScreen('script')" id="tab-script">📜 SCRIPT LUA</button>
-            <button class="btn btn-tab" style="max-width: 45px;" onclick="switchScreen('setup')">⚙️</button>
+        <div class="header-container">
+            <div class="logo">✦ CONEXÃO SECURE GIST v10</div>
+            <div class="title">DELTA INFRASTRUCTURE</div>
+            <div id="navTabs" class="nav-tabs hidden">
+                <button class="btn-tab active" onclick="switchScreen('panel')" id="tab-panel">🔑 DASHBOARD</button>
+                <button class="btn-tab" onclick="switchScreen('script')" id="tab-script">📜 INTEGRAR LUA</button>
+                <button class="btn-tab" style="max-width: 50px;" onclick="switchScreen('setup')">⚙️</button>
+            </div>
         </div>
     </header>
 
     <div class="page">
         <div id="screen-setup">
             <div class="card">
-                <label class="label">🔑 GitHub Token</label>
-                <input type="password" id="inputToken" class="input" placeholder="ghp_...">
-                <label class="label">📁 Gist ID (keys.json)</label>
-                <input type="text" id="inputGistId" class="input" placeholder="ID do seu Gist">
-                <button class="btn" id="btnConnect" onclick="fetchKeys()">⚡ CONECTAR SISTEMA</button>
+                <div class="section-title"><span class="dot"></span> CREDENCIAIS GITHUB</div>
+                <label class="label">Token de Acesso Pessoal (PAT)</label>
+                <input type="password" id="inputToken" class="input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxx">
+                <label class="label">Gist ID do Arquivo keys.json</label>
+                <input type="text" id="inputGistId" class="input" placeholder="Ex: 8a7b6c5d4e3f...">
+                <button class="btn" id="btnConnect" onclick="fetchKeys()">⚡ AUTENTICAR NA API</button>
             </div>
         </div>
 
         <div id="screen-panel" class="hidden">
-            <div class="stats-container">
-                <div class="card stat-box"><span class="stat-num" id="countTotal">0</span><span class="stat-label">Total Keys</span></div>
-                <div class="card stat-box"><span class="stat-num" id="countAtivas" style="color:var(--success)">0</span><span class="stat-label">Livres</span></div>
-                <div class="card stat-box"><span class="stat-num" id="countUsadas" style="color:var(--warning)">0</span><span class="stat-label">Bloqueadas</span></div>
+            <div class="stats-grid">
+                <div class="card stat-box"><span class="stat-num" id="statTotal" style="color: var(--accent)">0</span><span class="stat-label">Total</span></div>
+                <div class="card stat-box"><span class="stat-num" id="statDisponiveis" style="color: var(--success)">0</span><span class="stat-label">Livres</span></div>
+                <div class="card stat-box"><span class="stat-num" id="statBloqueadas" style="color: var(--danger)">0</span><span class="stat-label">Ban</span></div>
             </div>
 
-            <button class="btn" id="btnGenerate" onclick="handleGenerate()" style="margin-bottom: 16px;">✨ GERAR NOVA CHAVE CRIPTOGRAFADA</button>
+            <button class="btn" id="btnGenerate" onclick="handleGenerate()" style="margin-bottom: 20px;">✨ GERAR CHAVE COM TRAVA ANTI-PARTILHA</button>
 
             <div class="card">
-                <label class="label">Chaves de Acesso Ativas</label>
+                <div class="section-title"><span class="dot"></span> BANCO DE LICENÇAS ATIVAS</div>
                 <div id="keysContainer"></div>
             </div>
         </div>
 
         <div id="screen-script" class="hidden">
             <div class="card">
-                <label class="label">Código do Script (Com trava de Celular/PC)</label>
-                <div class="code-box" id="luaCodeBox"></div>
-                <button class="btn btn-small" onclick="copyLuaScript()">📋 COPIAR SCRIPT INTEGRADO</button>
+                <div class="section-title"><span class="dot"></span> SCRIPT DE VALIDAÇÃO (ANTI-HWID BYPASS)</div>
+                <div class="code-container">
+                    <div class="code-box" id="luaCodeBox"></div>
+                </div>
+                <button class="btn btn-small" onclick="copyLuaScript()">📋 COPIAR ENGINE COMPLETA</button>
             </div>
         </div>
     </div>
@@ -150,9 +180,9 @@
         let token = "", gistId = "", keys = [], gistUrl = "";
 
         window.onload = function() {
-            if(localStorage.getItem("n_token")) {
-                document.getElementById("inputToken").value = localStorage.getItem("n_token");
-                document.getElementById("inputGistId").value = localStorage.getItem("n_gist");
+            if(localStorage.getItem("d_token")) {
+                document.getElementById("inputToken").value = localStorage.getItem("d_token");
+                document.getElementById("inputGistId").value = localStorage.getItem("d_gist");
             }
         };
 
@@ -179,30 +209,45 @@
         async function fetchKeys() {
             token = document.getElementById("inputToken").value.trim();
             gistId = document.getElementById("inputGistId").value.trim();
-            if (!token || !gistId) return showToast("⚠️ Preencha os dados!");
+            if (!token || !gistId) return showToast("⚠️ Insira as credenciais!");
+
+            setLoading("btnConnect", true, "SINCRO_DATA...");
 
             try {
                 const res = await fetch(`https://api.github.com/gists/${gistId}`, { headers: { Authorization: `token ${token}` } });
                 if (!res.ok) throw new Error();
                 const data = await res.json();
                 const content = JSON.parse(Object.values(data.files)[0].content);
-                keys = Array.isArray(content) ? content : [];
+                
+                // CAMADA DE AUTO-MIGRAÇÃO INTELIGENTE (Trata banco antigo de strings cruas sem quebrar)
+                const rawArray = Array.isArray(content) ? content : [];
+                keys = rawArray.map(item => {
+                    if (typeof item === 'string') {
+                        return { key: item, hwid: "", status: "Ativo" };
+                    }
+                    return item;
+                });
+
                 gistUrl = `https://gist.githubusercontent.com/${data.owner?.login}/${gistId}/raw/keys.json`;
                 
-                localStorage.setItem("n_token", token); localStorage.setItem("n_gist", gistId);
-                updateUI(); switchScreen("panel"); showToast("✅ Conectado!");
-            } catch { showToast("❌ Erro ao conectar ao GitHub."); }
+                localStorage.setItem("d_token", token); localStorage.setItem("d_gist", gistId);
+                updateUI(); switchScreen("panel"); showToast("🛰️ Conexão estabelecida!");
+            } catch { showToast("❌ Credenciais ou formato JSON inválido."); }
+            finally { setLoading("btnConnect", false, "⚡ AUTENTICAR NA API"); }
         }
 
         async function saveKeys(newKeys) {
+            setLoading("btnGenerate", true, "GRAVANDO_GIST...");
             try {
-                await fetch(`https://api.github.com/gists/${gistId}`, {
+                const res = await fetch(`https://api.github.com/gists/${gistId}`, {
                     method: "PATCH",
                     headers: { Authorization: `token ${token}`, "Content-Type": "application/json" },
                     body: JSON.stringify({ files: { "keys.json": { content: JSON.stringify(newKeys, null, 2) } } })
                 });
-                keys = newKeys; updateUI(); showToast("💾 Sincronizado com o Banco!");
-            } catch { showToast("❌ Erro ao salvar dados."); }
+                if(!res.ok) throw new Error();
+                keys = newKeys; updateUI(); showToast("💾 Banco Atualizado!");
+            } catch { showToast("❌ Erro de gravação no GitHub."); }
+            finally { setLoading("btnGenerate", false, "✨ GERAR CHAVE COM TRAVA ANTI-PARTILHA"); }
         }
 
         function handleGenerate() {
@@ -223,28 +268,28 @@
         }
 
         function deleteKey(k) {
-            if(confirm("Deletar permanentemente?")) saveKeys(keys.filter(x => x.key !== k));
+            if(confirm("Confirma a exclusão definitiva desta licença?")) saveKeys(keys.filter(x => x.key !== k));
         }
 
         function updateUI() {
-            document.getElementById("countTotal").innerText = keys.length;
-            document.getElementById("countAtivas").innerText = keys.filter(x => x.hwid === "").length;
-            document.getElementById("countUsadas").innerText = keys.filter(x => x.status === "Bloqueado").length;
+            document.getElementById("statTotal").innerText = keys.length;
+            document.getElementById("statDisponiveis").innerText = keys.filter(x => x.hwid === "" && x.status === "Ativo").length;
+            document.getElementById("statBloqueadas").innerText = keys.filter(x => x.status === "Bloqueado").length;
 
             const container = document.getElementById("keysContainer");
-            if(keys.length === 0) { container.innerHTML = "<p style='color:var(--sub);font-size:12px;text-align:center;'>Nenhuma key gerada.</p>"; return; }
+            if(keys.length === 0) { container.innerHTML = "<p style='color:var(--sub);font-size:12px;text-align:center;padding:20px;'>Nenhuma chave ativa encontrada.</p>"; return; }
 
             container.innerHTML = keys.map(x => `
-                <div class="key-box-advanced">
-                    <div class="key-header-row">
-                        <span class="key-title-text">${x.key}</span>
-                        <span class="badge ${x.status === 'Ativo' ? 'badge-active' : 'badge-blocked'}">${x.status.toUpperCase()}</span>
+                <div class="key-item">
+                    <div class="key-header">
+                        <span class="key-string">${x.key}</span>
+                        <span class="badge ${x.status === 'Ativo' ? 'badge-active' : 'badge-blocked'}">${x.status}</span>
                     </div>
-                    <div class="hwid-info">📱 HWID: ${x.hwid ? x.hwid : '✨ Disponível (Ainda não vinculada)'}</div>
+                    <div class="key-meta">📱 HWID: ${x.hwid ? x.hwid : 'Disponível para Vinculação'}</div>
                     <div class="key-actions">
                         <button class="btn btn-small" onclick="navigator.clipboard.writeText('${x.key}');showToast('📋 Copiada!')">📋 Copiar</button>
                         <button class="btn btn-small btn-warning" onclick="resetHWID('${x.key}')">🔄 Reset HWID</button>
-                        <button class="btn btn-small" style="background:#1a103c" onclick="toggleStatus('${x.key}')">🚫 Ban/Unban</button>
+                        <button class="btn btn-small" style="background:#111a2e" onclick="toggleStatus('${x.key}')">🚫 Ban/Unban</button>
                         <button class="btn btn-small btn-danger" onclick="deleteKey('${x.key}')">🗑️ Deletar</button>
                     </div>
                 </div>
@@ -252,17 +297,18 @@
         }
 
         function renderLuaCode() {
+            // USANDO BACKTICKS (` `) CORRETAMENTE NO JAVASCRIPT MULTILINHA
             document.getElementById("luaCodeBox").innerText = `-- Central Delta Pro - Sistema Antipartilha
 local KeyInserida = "COLE_SUA_KEY_AQUI"
 local GistURL = "${gistUrl}"
 
 local HttpService = game:GetService("HttpService")
 local s, res = pcall(function() return game:HttpGet(GistURL) end)
-if not s then warn("Erro de conexão!") return end
+if not s then warn("Erro de conexão com a Delta API!") return end
 
 local BancoDeDados = HttpService:JSONDecode(res)
 local KeyValida = false
-local MeuHWID = game:GetService("RbxAnalyticsService"):GetClientId() -- Pega o ID único do aparelho do player
+local MeuHWID = game:GetService("RbxAnalyticsService"):GetClientId()
 
 for _, v in pairs(BancoDeDados) do
     if v.key == KeyInserida then
@@ -271,12 +317,12 @@ for _, v in pairs(BancoDeDados) do
             return
         end
         if v.hwid == "" then
-            warn("⚠️ Chave detectada! Vincule seu HWID no painel antes de jogar.")
-            -- Dica: O dono do script pode colar o HWID do player manualmente no painel ou automatizar via API.
+            warn("⚠️ Chave virgem detectada! Ative-a no painel registrando este ID:")
             print("Seu HWID para registro: " .. MeuHWID)
+            setclipboard(MeuHWID)
             return
         elseif v.hwid ~= MeuHWID then
-            warn("❌ Trava Anti-Partilha! Esta key pertence a outro aparelho.")
+            warn("❌ Trava Anti-Partilha! Esta key pertence a outro dispositivo.")
             return
         else
             KeyValida = true
@@ -289,8 +335,12 @@ if not KeyValida then
     return
 end
 
-print("✅ Acesso Permitido! Carregando Script...")
--- Insira o código principal do seu jogo aqui abaixo:`;
+print("✅ Acesso Permitido! Carregando Script...")`;
+        }
+
+        function setLoading(btnId, isLoading, text) {
+            const btn = document.getElementById(btnId);
+            if(btn) { btn.disabled = isLoading; btn.innerText = text; }
         }
 
         function copyLuaScript() {
